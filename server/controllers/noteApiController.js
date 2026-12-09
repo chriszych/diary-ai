@@ -9,21 +9,21 @@ export async function listNotes(req, res) {
   const userId = req.user?.id;
 
   const result = await db.query(
-    "SELECT * FROM notes WHERE id_user = $1 ORDER BY updated_at DESC, created_at DESC",
+    "SELECT * FROM entries WHERE id_user = $1 ORDER BY updated_at DESC, created_at DESC",
     [userId]
   );
 
-  const formattedNotes = result.rows.map((note) => ({
-    id: note.id,
-    title: note.title,
-    content: note.text,
-    createdAt: note.created_at,
-    updatedAt: note.updated_at,
+  const formattedEntries = result.rows.map((entry) => ({
+    id: entry.id,
+    title: entry.title,
+    content: entry.text,
+    createdAt: entry.created_at,
+    updatedAt: entry.updated_at,
   }));
 
   return res.status(200).json({
     success: true,
-    data: formattedNotes,
+    data: formattedEntries,
   });
 }
 
@@ -45,33 +45,33 @@ export async function createNote(req, res) {
   const { title, content } = verifiedResult.data;
 
   const result = await db.query(
-    "INSERT INTO notes (id_user, title, text) VALUES ($1, $2, $3) RETURNING *",
+    "INSERT INTO entries (id_user, title, text) VALUES ($1, $2, $3) RETURNING *",
     [userId, title, content]
   );
 
   if (!result.rowCount) {
-    console.log("Error adding the note to the database");
+    console.log("Error adding entry to the database");
     return res.status(400).json({
       success: false,
-      message: "Error adding the note!",
+      message: "Error adding the entry!",
       errors: { root: "Database insertion failed" },
     });
   }
 
-  const note = result.rows[0];
+  const entry = result.rows[0];
 
-  const formattedNote = {
-    id: note.id,
-    title: note.title,
-    content: note.text,
-    createdAt: note.created_at,
-    updatedAt: note.updated_at,
+  const formattedEntry = {
+    id: entry.id,
+    title: entry.title,
+    content: entry.text,
+    createdAt: entry.created_at,
+    updatedAt: entry.updated_at,
   };
 
   return res.status(201).json({
     success: true,
-    message: "Note added",
-    data: formattedNote,
+    message: "Entry added",
+    data: formattedEntry,
   });
 }
 
@@ -94,36 +94,36 @@ export async function updateNote(req, res) {
     });
   }
 
-  const { noteId, title, content } = verifiedResult.data;
+  const { entryId, title, content } = verifiedResult.data;
 
   const result = await db.query(
-    "UPDATE notes SET title = $1, text = $2 WHERE id = $3 AND id_user = $4 RETURNING *",
-    [title, content, noteId, userId]
+    "UPDATE entries SET title = $1, text = $2 WHERE id = $3 AND id_user = $4 RETURNING *",
+    [title, content, entryId, userId]
   );
 
   if (!result.rowCount) {
-    console.log("Note not found or does not belong to the user:", noteId);
+    console.log("Entry not found or does not belong to the user:", entryId);
     return res.status(404).json({
       success: false,
-      message: "Note not found!",
-      errors: { root: "Note not found or does not belong to the user" },
+      message: "Entry not found!",
+      errors: { root: "Entry not found or does not belong to the user" },
     });
   }
 
-  const note = result.rows[0];
+  const entry = result.rows[0];
 
-  const formattedNote = {
-    id: note.id,
-    title: note.title,
-    content: note.text,
-    createdAt: note.created_at,
-    updatedAt: note.updated_at,
+  const formattedEntry = {
+    id: entry.id,
+    title: entry.title,
+    content: entry.text,
+    createdAt: entry.created_at,
+    updatedAt: entry.updated_at,
   };
 
   return res.status(200).json({
     success: true,
-    message: "Note updated",
-    data: formattedNote,
+    message: "Entry updated",
+    data: formattedEntry,
   });
 }
 
@@ -144,24 +144,24 @@ export async function deleteNote(req, res) {
     });
   }
 
-  const { noteId } = verifiedResult.data;
+  const { entryId } = verifiedResult.data;
 
   const result = await db.query(
-    "DELETE FROM notes WHERE id = $1 AND id_user = $2",
-    [noteId, userId]
+    "DELETE FROM entries WHERE id = $1 AND id_user = $2",
+    [entryId, userId]
   );
 
   if (!result.rowCount) {
-    console.log("Note not found or does not belong to the user:", noteId);
+    console.log("Entry not found or does not belong to the user:", entryId);
     return res.status(404).json({
       success: false,
-      message: "Note not found!",
-      errors: { root: "Note not found or does not belong to the user" },
+      message: "Entry not found!",
+      errors: { root: "Entry not found or does not belong to the user" },
     });
   }
 
   return res.status(200).json({
     success: true,
-    message: "Note deleted",
+    message: "Entry deleted",
   });
 }
