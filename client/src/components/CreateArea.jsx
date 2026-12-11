@@ -6,7 +6,7 @@ import { UserContext } from "../context/userContext";
 import axios from "axios";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { noteSchema } from "../../../shared/index.js";
+import { entrySchema } from "../../../shared/index.js";
 
 function CreateArea() {
   const { user } = useContext(UserContext);
@@ -19,22 +19,22 @@ function CreateArea() {
     reset,
     formState: { errors },
   } = useForm({
-    resolver: zodResolver(noteSchema),
+    resolver: zodResolver(entrySchema),
     defaultValues: {
       title: "",
       content: "",
     },
   });
 
-  const { mutate: addNote, isPending } = useMutation({
-    mutationFn: async (newNote) => {
-      const response = await axios.post("/api/notes", newNote, {
+  const { mutate: addEntry, isPending } = useMutation({
+    mutationFn: async (newEntry) => {
+      const response = await axios.post("/api/entries", newEntry, {
         withCredentials: true,
       });
 
       if (!response.data.success) {
         throw new Error(
-          response.data.message || "Error during adding note to server"
+          response.data.message || "Error during adding entry to server"
         );
       }
 
@@ -42,11 +42,11 @@ function CreateArea() {
     },
     onSuccess: () =>
       queryClient.invalidateQueries({
-        queryKey: ["notes", user?.id],
+        queryKey: ["entries", user?.id],
       }),
     onError: (error) => {
-      console.error("Error during adding note:", error);
-      alert("Error during adding note: " + error.message);
+      console.error("Error during adding entry:", error);
+      alert("Error during adding entry: " + error.message);
     },
     onSettled: () => {
       reset();
@@ -55,7 +55,7 @@ function CreateArea() {
   });
 
   const onSubmit = (data) => {
-    addNote({
+    addEntry({
       title: data.title.trim(),
       content: data.content.trim(),
     });
@@ -67,7 +67,7 @@ function CreateArea() {
 
   return (
     <div>
-      <form className="create-note" onSubmit={handleSubmit(onSubmit)}>
+      <form className="create-entry" onSubmit={handleSubmit(onSubmit)}>
         {isExpanded && (
           <input
             name="title"
@@ -86,7 +86,7 @@ function CreateArea() {
         <textarea
           name="content"
           onClick={expand}
-          placeholder="Take a note..."
+          placeholder="Take an entry..."
           rows={isExpanded ? 3 : 1}
           disabled={isPending}
           {...register("content")}

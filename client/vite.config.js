@@ -7,7 +7,7 @@ export default defineConfig({
   plugins: [
     react(), 
     basicSsl(),
-    visualizer({ open: true, filename: "stats.html" }) // Dodaj tę linijkę
+    visualizer({ open: true, filename: "stats.html" })
   ],
   server: {
     proxy: {

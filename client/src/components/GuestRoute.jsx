@@ -14,7 +14,7 @@ function GuestRoute({ children }) {
   }
 
   if (user) {
-    return <Navigate to="/notes" replace />;
+    return <Navigate to="/entries" replace />;
   }
 
   return children ? children : <Outlet />;

@@ -1,6 +1,6 @@
 import express from "express";
 import cookieParser from "cookie-parser";
-import notesApiRoutes from "./routes/noteApiRoutes.js";
+import entryApiRoutes from "./routes/entryApiRoutes.js";
 import userApiRoutes from "./routes/userApiRoutes.js";
 
 const app = express();
@@ -9,13 +9,13 @@ app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-app.use("/api/notes", notesApiRoutes);
+app.use("/api/entries", entriesApiRoutes);
 app.use("/api", userApiRoutes);
 
 app.get("/", (req, res) => {
   res.json({
     status: "online",
-    message: "Notes App REST API is running",
+    message: "Diary AI App REST API is running",
     version: "1.0.0",
     endpoints: {
       auth: {
@@ -29,11 +29,11 @@ app.get("/", (req, res) => {
         updatePassword: "PUT /api/user/password",
         deleteAccount: "DELETE /api/user",
       },
-      notes: {
-        listNotes: "GET /api/notes",
-        createNote: "POST /api/notes",
-        updateNote: "PUT /api/notes/id",
-        deleteNote: "DELETE /api/notes/id",
+      entries: {
+        listEntries: "GET /api/entries",
+        createEntry: "POST /api/entries",
+        updateEntry: "PUT /api/entries/id",
+        deleteEntry: "DELETE /api/entries/id",
       },
     },
   });

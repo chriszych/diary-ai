@@ -338,7 +338,7 @@ function Settings() {
           Delete Account
         </h4>
         <p className="warning-text">
-          Deleting your account is permanent. You will lose all your notes.
+          Deleting your account is permanent. You will lose all your entries.
         </p>
         <button
           type="button"
@@ -349,8 +349,8 @@ function Settings() {
         </button>
       </div>
 
-      <button className="btn-back" onClick={() => navigate("/notes")}>
-        <i className="fas fa-arrow-left"></i> Back to Notes
+      <button className="btn-back" onClick={() => navigate("/entries")}>
+        <i className="fas fa-arrow-left"></i> Back to Entries
       </button>
     </div>
   );

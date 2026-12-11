@@ -1,11 +1,11 @@
 import db from "../config/db.js";
 import {
-  noteSchema,
-  updateNoteSchema,
-  deleteNoteSchema,
+  entrySchema,
+  updateEntrySchema,
+  deleteEntrySchema,
 } from "../../shared/index.js";
 
-export async function listNotes(req, res) {
+export async function listEntries(req, res) {
   const userId = req.user?.id;
 
   const result = await db.query(
@@ -27,10 +27,10 @@ export async function listNotes(req, res) {
   });
 }
 
-export async function createNote(req, res) {
+export async function createEntry(req, res) {
   const userId = req.user?.id;
 
-  const verifiedResult = noteSchema.safeParse(req.body);
+  const verifiedResult = entrySchema.safeParse(req.body);
 
   if (!verifiedResult.success) {
     const { fieldErrors } = z.flattenError(verifiedResult.error);
@@ -75,11 +75,11 @@ export async function createNote(req, res) {
   });
 }
 
-export async function updateNote(req, res) {
+export async function updateEntry(req, res) {
   const userId = req.user?.id;
 
-  const verifiedResult = updateNoteSchema.safeParse({
-    noteId: req.params.id,
+  const verifiedResult = updateEntrySchema.safeParse({
+    entryId: req.params.id,
     title: req.body.title,
     content: req.body.content,
   });
@@ -127,11 +127,11 @@ export async function updateNote(req, res) {
   });
 }
 
-export async function deleteNote(req, res) {
+export async function deleteEntry(req, res) {
   const userId = req.user?.id;
 
-  const verifiedResult = deleteNoteSchema.safeParse({
-    noteId: req.params.id,
+  const verifiedResult = deleteEntrySchema.safeParse({
+    entryId: req.params.id,
   });
 
   if (!verifiedResult.success) {

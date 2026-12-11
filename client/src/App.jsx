@@ -5,7 +5,7 @@ import Footer from "./components/Footer";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Settings from "./pages/Settings";
-import Notes from "./pages/Notes";
+import Entries from "./pages/Entries";
 import { UserProvider } from "./context/userContext";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import GuestRoute from "./components/GuestRoute.jsx";
@@ -29,9 +29,9 @@ function App() {
                 element={<Settings />}
               />
               <Route
-                path="/notes"
+                path="/entries"
                 element={
-                    <Notes />
+                    <Entries />
                 }
               />
               </Route>

@@ -17,8 +17,8 @@ function Header() {
     navigate("/settings");
   }
 
-  function goNotes() {
-    navigate("/notes");
+  function goEntries() {
+    navigate("/entries");
   }
 
   if (loadingUser) return null;
@@ -50,8 +50,8 @@ function Header() {
             </span>
 
             <button
-              onClick={isSettingsPage ? goNotes : settings}
-              title={isSettingsPage ? "Notes" : "Settings"}
+              onClick={isSettingsPage ? goEntries : settings}
+              title={isSettingsPage ? "Entries" : "Settings"}
             >
               {isSettingsPage ? <NoteAltIcon /> : <SettingsIcon />}
             </button>

@@ -1,7 +1,7 @@
 import { useState, useContext } from "react";
 import axios from "axios";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { UserContext } from "../context/userContext";
+import { UserContext } from "../context/userContext.jsx";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
 import SaveIcon from "@mui/icons-material/Save";
@@ -9,9 +9,9 @@ import CancelIcon from "@mui/icons-material/Cancel";
 import CircularProgress from "@mui/material/CircularProgress";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { noteSchema } from "../../../shared/index.js";
+import { entrySchema } from "../../../shared/index.js";
 
-function Note(props) {
+function Entry(props) {
   const { user } = useContext(UserContext);
   const queryClient = useQueryClient();
 
@@ -24,7 +24,7 @@ function Note(props) {
     setError,
     formState: { errors },
   } = useForm({
-    resolver: zodResolver(noteSchema),
+    resolver: zodResolver(entrySchema),
     defaultValues: {
       title: props.title,
       content: props.content,
@@ -36,36 +36,36 @@ function Note(props) {
     isPending: isDeleting,
     reset: resetDeleteError,
   } = useMutation({
-    mutationFn: async (noteId) => {
-      const response = await axios.delete(`/api/notes/${noteId}`, {
+    mutationFn: async (entryId) => {
+      const response = await axios.delete(`/api/entries/${entryId}`, {
         withCredentials: true,
       });
 
       if (!response.data.success) {
         throw new Error(
-          response.data.message || "Error during deleting note from server"
+          response.data.message || "Error during deleting entry from server"
         );
       }
-      return noteId;
+      return entryId;
     },
     onSuccess: () =>
       queryClient.invalidateQueries({
-        queryKey: ["notes", user?.id],
+        queryKey: ["entries", user?.id],
       }),
     onError: (error) => {
-      throw new Error(error?.message || "Error during note deletion");
+      throw new Error(error?.message || "Error during entry deletion");
     },
   });
 
   const { mutate: onUpdate, isPending: isUpdating } = useMutation({
-    mutationFn: async ({ noteId, updatedNote }) => {
-      const response = await axios.put(`/api/notes/${noteId}`, updatedNote, {
+    mutationFn: async ({ entryId, updatedEntry }) => {
+      const response = await axios.put(`/api/entries/${entryId}`, updatedEntry, {
         withCredentials: true,
       });
 
       if (!response.data.success) {
         throw new Error(
-          response.data.message || "Error during updating note on server"
+          response.data.message || "Error during updating entry on server"
         );
       }
 
@@ -73,7 +73,7 @@ function Note(props) {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["notes", user?.id],
+        queryKey: ["entries", user?.id],
       }),
         setIsEdited(false);
     },
@@ -103,7 +103,7 @@ function Note(props) {
   const isSubmitting = isUpdating || isDeleting;
 
   async function handleDeleteClick() {
-    if (!window.confirm("Are you sure to delete this note?")) return;
+    if (!window.confirm("Are you sure to delete this entry?")) return;
     onDelete(props.id);
   }
 
@@ -118,8 +118,8 @@ function Note(props) {
 
   function onSubmit(data) {
     onUpdate({
-      noteId: props.id,
-      updatedNote: {
+      entryId: props.id,
+      updatedEntry: {
         title: data.title.trim(),
         content: data.content.trim(),
       },
@@ -135,8 +135,8 @@ function Note(props) {
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="note-form">
-      <div className="note">
+    <form onSubmit={handleSubmit(onSubmit)} className="entry-form">
+      <div className="entry">
         {isEdited ? (
           <>
             <input
@@ -178,7 +178,7 @@ function Note(props) {
           </div>
         )}
 
-        <div className="note-actions">
+        <div className="entry-actions">
           {isSubmitting ? (
             <CircularProgress size={24} style={{ margin: "6px" }} />
           ) : isEdited ? (
@@ -217,4 +217,4 @@ function Note(props) {
   );
 }
 
-export default Note;
+export default Entry;

@@ -132,9 +132,9 @@ main {
 }
 
 /* ==========================================================================
-   5. CREATE NOTE FORM
+   5. CREATE ENTRY FORM
    ========================================================================== */
-form.create-note {
+form.create-entry {
   position: relative;
   width: 100%;
   max-width: 480px;
@@ -145,8 +145,8 @@ form.create-note {
   box-shadow: var(--shadow-card);
 }
 
-form.create-note input,
-form.create-note textarea {
+form.create-entry input,
+form.create-entry textarea {
   width: 100%;
   border: none;
   padding: 4px;
@@ -154,7 +154,7 @@ form.create-note textarea {
   resize: none;
 }
 
-form.create-note button {
+form.create-entry button {
   position: absolute;
   right: 18px;
   bottom: -18px;
@@ -172,10 +172,10 @@ form.create-note button {
 }
 
 /* ==========================================================================
-   6. NOTES GRID & ITEM
+   6. ENTRIES GRID & ITEM
    ========================================================================== */
-.notes-container,
-.notes-grid {
+.entries-container,
+.entries-grid {
   width: 100%;
   max-width: 1200px;
   margin: 20px auto;
@@ -183,13 +183,13 @@ form.create-note button {
   column-gap: 16px;
 }
 
-.notes-creator {
+.entries-creator {
   width: 100%;
   display: flex;
   justify-content: center;
 }
 
-.note {
+.entry {
   background: var(--card-bg);
   border-radius: var(--radius-md);
   box-shadow: 0 2px 5px #ccc;
@@ -200,27 +200,27 @@ form.create-note button {
   display: inline-block;
 }
 
-.note h1 {
+.entry h1 {
   font-size: 1.1em;
   margin-bottom: 6px;
 }
 
-.note p {
+.entry p {
   font-size: 1em;
   margin-bottom: 10px;
   white-space: pre-wrap;
   word-wrap: break-word;
 }
 
-.note-actions {
+.entry-actions {
   display: flex;
   justify-content: flex-end;
   gap: 8px;
   padding-top: 10px;
 }
 
-.note button,
-.note-actions button {
+.entry button,
+.entry-actions button {
   background-color: #f1f5f9;
   color: var(--primary-color);
   border: none;
@@ -234,13 +234,13 @@ form.create-note button {
   transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
-.note button:hover,
-.note-actions button:hover {
+.entry button:hover,
+.entry-actions button:hover {
   background-color: #e2e8f0;
 }
 
-.note button:active,
-.note-actions button:active {
+.entry button:active,
+.entry-actions button:active {
   transform: scale(0.95);
 }
 
@@ -546,12 +546,12 @@ footer p {
     padding: 0 12px;
   }
 
-  .notes-container,
-  .notes-grid {
+  .entries-container,
+  .entries-grid {
     column-width: 100%;
   }
 
-  form.create-note {
+  form.create-entry {
     margin: 20px auto 16px auto;
   }
 }
