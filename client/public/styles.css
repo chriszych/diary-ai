@@ -172,17 +172,17 @@ form.create-entry button {
 }
 
 /* ==========================================================================
-   6. ENTRIES GRID & ITEM
+6. ENTRIES LIST & ITEM
    ========================================================================== */
 .entries-container,
 .entries-grid {
   width: 100%;
-  max-width: 1200px;
-  margin: 20px auto;
-  column-width: 260px;
-  column-gap: 16px;
+  max-width: 900px;
+  margin: 32px auto 48px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 52px;
 }
-
 .entries-creator {
   width: 100%;
   display: flex;
@@ -191,15 +191,13 @@ form.create-entry button {
 
 .entry {
   background: var(--card-bg);
+  border: 1px solid rgba(0, 0, 0, 0.06);
   border-radius: var(--radius-md);
-  box-shadow: 0 2px 5px #ccc;
-  padding: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
+  padding: 18px 22px;
   width: 100%;
-  margin-bottom: 16px;
-  break-inside: avoid;
-  display: inline-block;
+  margin-bottom: 6px;
 }
-
 .entry h1 {
   font-size: 1.1em;
   margin-bottom: 6px;
@@ -269,6 +267,7 @@ form.create-entry button {
   resize: vertical;
   margin-bottom: 10px;
 }
+
 
 /* ==========================================================================
    7. AUTH (LOGIN / REGISTER)
