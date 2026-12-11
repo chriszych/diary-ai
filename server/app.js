@@ -9,7 +9,7 @@ app.use(cookieParser());
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-app.use("/api/entries", entriesApiRoutes);
+app.use("/api/entries", entryApiRoutes);
 app.use("/api", userApiRoutes);
 
 app.get("/", (req, res) => {
