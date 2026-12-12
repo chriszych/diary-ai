@@ -89,7 +89,12 @@ function Login() {
   };
 
   return (
+<>
     <div className="login-wrapper">
+    <div className="login-quote">
+        <p>Where your daily thoughts<br/> find their shape</p>
+      </div>
+
       <form className="login" onSubmit={handleSubmit(onSubmit)}>
         <h2>Login</h2>
         <input
@@ -147,6 +152,7 @@ function Login() {
         </div>
       </form>
     </div>
+    </>
   );
 }
 

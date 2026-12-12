@@ -116,6 +116,9 @@ function Register() {
 
   return (
     <div className="login-wrapper">
+        <div className="login-quote">
+        <p>Start writing freely<br/> let your thoughts take shape</p>
+      </div>
       <form className="login" onSubmit={handleSubmit(onSubmit)}>
         <h2>User registration</h2>
         <input
