@@ -6,6 +6,7 @@ import PersonIcon from "@mui/icons-material/Person";
 import LogoutIcon from "@mui/icons-material/Logout";
 import SettingsIcon from "@mui/icons-material/Settings";
 import NoteAltIcon from "@mui/icons-material/NoteAlt";
+import AutoStoriesIcon from '@mui/icons-material/AutoStories';
 
 function Header() {
   const { user, loadingUser, logout } = useContext(UserContext);
@@ -34,13 +35,14 @@ function Header() {
       }}
     >
       <h1>
-        <HighlightIcon />
-        Keeper
+        {/* <HighlightIcon /> */}
+        <AutoStoriesIcon/>
+        My diary
       </h1>
 
       <div
         className="header-user-nav"
-        style={{ display: "flex", gap: "15px", alignItems: "center" }}
+        style={{ color: "white", display: "flex", gap: "15px", alignItems: "center" }}
       >
         {user ? (
           <>

@@ -86,8 +86,8 @@ function CreateArea() {
         <textarea
           name="content"
           onClick={expand}
-          placeholder="Take an entry..."
-          rows={isExpanded ? 3 : 1}
+          placeholder="Add new entry..."
+          rows={isExpanded ? 10 : 1}
           disabled={isPending}
           {...register("content")}
         />

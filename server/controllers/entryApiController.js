@@ -9,7 +9,8 @@ export async function listEntries(req, res) {
   const userId = req.user?.id;
 
   const result = await db.query(
-    "SELECT * FROM entries WHERE id_user = $1 ORDER BY updated_at DESC, created_at DESC",
+    // "SELECT * FROM entries WHERE id_user = $1 ORDER BY updated_at DESC, created_at DESC",
+    "SELECT * FROM entries WHERE id_user = $1 ORDER BY created_at DESC",
     [userId]
   );
 

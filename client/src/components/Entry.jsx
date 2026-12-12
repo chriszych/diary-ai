@@ -167,7 +167,7 @@ function Entry(props) {
           </>
         ) : (
           <>
-            <h1>{props.title}</h1>
+            <h1>{props.createdAt}: {props.title}</h1>
             <p>{props.content}</p>
           </>
         )}
@@ -208,9 +208,9 @@ function Entry(props) {
         </div>
 
         <div className="dates">
-          <span>Edited: {props.updatedAt}</span>
-          <br />
-          <span>Added: {props.createdAt}</span>
+          <span>Updated at: {props.updatedAt}</span>
+          {/* <br />
+          <span>Added: {props.createdAt}</span> */}
         </div>
       </div>
     </form>

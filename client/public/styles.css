@@ -1,24 +1,32 @@
 /* ==========================================================================
-   1. VARIABLES & RESET
+1. VARIABLES & RESET
    ========================================================================== */
 :root {
-  --primary-color: #f5ba13;
-  --primary-hover: #d99d0f;
-  --danger-color: #e74c3c;
-  --danger-hover: #c0392b;
-  --bg-color: #eee;
-  --card-bg: #fff;
-  --text-main: #333;
-  --text-muted: #888;
-  --border-color: #ddd;
+  --primary-color: #24426b;
+  --primary-hover: #19304f;
+  --primary-soft: rgba(36, 66, 107, 0.08);
+  --amber-accent: #d97706;
+  --amber-hover: #b45309;
+  --amber-soft: rgba(217, 119, 6, 0.12);
+  --ink-gradient: linear-gradient(135deg, #1b3252 0%, #2b4c7e 100%);
+  --danger-color: #dc2626;
+  --danger-hover: #b91c1c;
+
+  --bg-color: #eef1f5;
+  --card-bg: #ffffff;
+  --surface-subtle: #f6f8fb;
+  --text-main: #1e242b;
+  --text-muted: #64707d;
+  --border-color: #dce2ea;
 
   --font-main: "Montserrat", sans-serif;
   --font-heading: "McLaren", cursive;
 
-  --radius-sm: 4px;
-  --radius-md: 7px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
   --radius-lg: 20px;
-  --shadow-card: 0 1px 5px rgba(138, 137, 137, 0.4);
+  --shadow-card: 0 4px 14px rgba(27, 50, 82, 0.06);
+  --shadow-hover: 0 8px 22px rgba(27, 50, 82, 0.11);
 }
 
 *,
@@ -36,9 +44,12 @@ body {
 
 body {
   font-family: var(--font-main);
-  background: var(--bg-color)
-    url("https://www.transparenttextures.com/patterns/cubes.png");
+  background-color: var(--bg-color);
+  background-image:
+    radial-gradient(circle at 14% 10%, rgba(43, 76, 126, 0.07), transparent 42%),
+    radial-gradient(circle at 86% 18%, rgba(217, 119, 6, 0.05), transparent 40%);
   color: var(--text-main);
+  line-height: 1.6;
 }
 
 .app {
@@ -48,7 +59,7 @@ body {
 }
 
 /* ==========================================================================
-   2. FORM ELEMENTS RESET
+2. FORM ELEMENTS RESET
    ========================================================================== */
 input,
 textarea,
@@ -59,12 +70,12 @@ button {
 }
 
 /* ==========================================================================
-   3. HEADER
+3. HEADER
    ========================================================================== */
 header {
-  background-color: var(--primary-color);
-  padding: 12px 24px;
-  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+  background: var(--ink-gradient);
+  padding: 14px 24px;
+  box-shadow: 0 4px 18px rgba(27, 50, 82, 0.16);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -72,14 +83,15 @@ header {
 }
 
 header h1 {
-  color: #fff;
+  color: #ffffff;
   font-family: var(--font-heading);
   font-weight: 200;
-  font-size: 1.8rem;
+  font-size: 1.75rem;
   white-space: nowrap;
   display: flex;
   align-items: center;
   gap: 8px;
+  letter-spacing: 0.3px;
 }
 
 .header-user-nav {
@@ -88,23 +100,38 @@ header h1 {
   gap: 12px;
 }
 
+.header-user-info,
+.header-user-info * {
+  color: #ffffff;
+}
+
 .header-user-info {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #fff;
   font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.header-user-info svg {
+  fill: currentColor;
+  stroke: currentColor;
 }
 
 .header-user-email {
-  opacity: 0.9;
+  color: #ffffff;
   font-size: 0.85rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 4px 12px;
+  border-radius: var(--radius-lg);
 }
 
 .header-user-nav button {
-  color: #fff;
-  background: transparent;
-  border: none;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.18);
   width: 36px;
   height: 36px;
   cursor: pointer;
@@ -112,15 +139,18 @@ header h1 {
   align-items: center;
   justify-content: center;
   border-radius: 50%;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
 .header-user-nav button:hover {
-  background-color: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  background-color: rgba(217, 119, 6, 0.28);
+  border-color: rgba(217, 119, 6, 0.55);
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================
-   4. LAYOUT & CONTAINERS
+4. LAYOUT & CONTAINERS
    ========================================================================== */
 main {
   flex: 1;
@@ -132,43 +162,63 @@ main {
 }
 
 /* ==========================================================================
-   5. CREATE ENTRY FORM
+5. CREATE ENTRY FORM
    ========================================================================== */
 form.create-entry {
   position: relative;
   width: 100%;
-  max-width: 480px;
-  margin: 30px auto 20px auto;
+  max-width: 540px;
+  margin: 32px auto 24px auto;
   background: var(--card-bg);
-  padding: 15px;
+  border: 1px solid var(--border-color);
+  padding: 18px 20px;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+form.create-entry:focus-within {
+  border-color: rgba(36, 66, 107, 0.45);
+  box-shadow: var(--shadow-hover);
 }
 
 form.create-entry input,
 form.create-entry textarea {
   width: 100%;
   border: none;
-  padding: 4px;
+  background: transparent;
+  color: var(--text-main);
+  padding: 6px 4px;
   outline: none;
   resize: none;
+}
+
+form.create-entry input::placeholder,
+form.create-entry textarea::placeholder {
+  color: var(--text-muted);
 }
 
 form.create-entry button {
   position: absolute;
   right: 18px;
   bottom: -18px;
-  background: var(--primary-color);
-  color: #fff;
+  background: var(--amber-accent);
+  color: #ffffff;
   border: none;
   border-radius: 50%;
-  width: 36px;
-  height: 36px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  width: 38px;
+  height: 38px;
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.35);
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+form.create-entry button:hover {
+  background: var(--amber-hover);
+  transform: translateY(-1px);
 }
 
 /* ==========================================================================
@@ -181,8 +231,9 @@ form.create-entry button {
   margin: 32px auto 48px auto;
   display: flex;
   flex-direction: column;
-  gap: 52px;
+  gap: 48px;
 }
+
 .entries-creator {
   width: 100%;
   display: flex;
@@ -191,21 +242,32 @@ form.create-entry button {
 
 .entry {
   background: var(--card-bg);
-  border: 1px solid rgba(0, 0, 0, 0.06);
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--amber-accent);
   border-radius: var(--radius-md);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.07);
-  padding: 18px 22px;
+  box-shadow: var(--shadow-card);
+  padding: 20px 24px;
   width: 100%;
-  margin-bottom: 6px;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
 }
+
+.entry:hover {
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(36, 66, 107, 0.3);
+  border-left-color: var(--amber-accent);
+}
+
 .entry h1 {
-  font-size: 1.1em;
-  margin-bottom: 6px;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--primary-color);
+  margin-bottom: 8px;
 }
 
 .entry p {
-  font-size: 1em;
-  margin-bottom: 10px;
+  font-size: 1rem;
+  color: var(--text-main);
+  margin-bottom: 12px;
   white-space: pre-wrap;
   word-wrap: break-word;
 }
@@ -219,9 +281,9 @@ form.create-entry button {
 
 .entry button,
 .entry-actions button {
-  background-color: #f1f5f9;
+  background-color: var(--surface-subtle);
   color: var(--primary-color);
-  border: none;
+  border: 1px solid var(--border-color);
   border-radius: 50%;
   width: 36px;
   height: 36px;
@@ -229,12 +291,14 @@ form.create-entry button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
 }
 
 .entry button:hover,
 .entry-actions button:hover {
-  background-color: #e2e8f0;
+  background-color: var(--amber-soft);
+  color: var(--amber-hover);
+  border-color: rgba(217, 119, 6, 0.35);
 }
 
 .entry button:active,
@@ -252,25 +316,33 @@ form.create-entry button {
 .edit-title-input,
 .edit-content-textarea {
   width: 100%;
+  background: var(--surface-subtle);
+  color: var(--text-main);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
-  padding: 6px;
+  padding: 8px 10px;
+  outline: none;
+}
+
+.edit-title-input:focus,
+.edit-content-textarea:focus {
+  border-color: var(--primary-color);
+  background: var(--card-bg);
 }
 
 .edit-title-input {
-  font-weight: bold;
+  font-weight: 600;
   margin-bottom: 8px;
 }
 
 .edit-content-textarea {
-  min-height: 80px;
+  min-height: 90px;
   resize: vertical;
   margin-bottom: 10px;
 }
 
-
 /* ==========================================================================
-   7. AUTH (LOGIN / REGISTER)
+7. AUTH (LOGIN / REGISTER)
    ========================================================================== */
 .login-wrapper {
   width: 100%;
@@ -283,9 +355,10 @@ form.create-entry button {
 
 form.login {
   width: 100%;
-  max-width: 380px;
+  max-width: 390px;
   background: var(--card-bg);
-  padding: 24px;
+  border: 1px solid var(--border-color);
+  padding: 26px 24px;
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   display: flex;
@@ -305,42 +378,45 @@ form.login input,
 .settings-group input {
   width: 100%;
   padding: 10px 12px;
+  background: var(--surface-subtle);
+  color: var(--text-main);
   border: 1px solid var(--border-color);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   outline: none;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 form.login input:focus,
 .settings-group input:focus {
   border-color: var(--primary-color);
+  background: var(--card-bg);
 }
 
 form.login button {
   width: 100%;
   padding: 12px;
-  background: var(--primary-color);
-  color: #fff;
+  background: var(--ink-gradient);
+  color: #ffffff;
   border: none;
-  border-radius: 6px;
-  font-size: 1.1rem;
+  border-radius: var(--radius-sm);
+  font-size: 1.05rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: opacity 0.2s ease, transform 0.1s ease;
 }
 
 form.login button:hover {
-  background-color: var(--primary-hover);
+  opacity: 0.94;
 }
 
 .login-switch {
   text-align: center;
   font-size: 0.9rem;
-  color: #555;
+  color: var(--text-muted);
 }
 
 .login-switch a {
-  color: var(--primary-color);
+  color: var(--amber-hover);
   text-decoration: none;
   font-weight: 600;
 }
@@ -350,12 +426,12 @@ form.login button:hover {
 }
 
 /* ==========================================================================
-   8. SETTINGS
+8. SETTINGS
    ========================================================================== */
 .settings-container {
   width: 100%;
   max-width: 600px;
-  margin: 20px auto;
+  margin: 24px auto;
   padding: 0 16px;
 }
 
@@ -371,11 +447,12 @@ form.login button:hover {
 
 .settings-title i,
 .settings-card h4 i {
-  color: var(--primary-color);
+  color: var(--amber-accent);
 }
 
 .settings-card {
   background: var(--card-bg);
+  border: 1px solid var(--border-color);
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   padding: 20px;
@@ -383,8 +460,8 @@ form.login button:hover {
 }
 
 .settings-card h4 {
-  color: var(--text-main);
-  font-size: 1.2rem;
+  color: var(--primary-color);
+  font-size: 1.15rem;
   margin-bottom: 16px;
   display: flex;
   align-items: center;
@@ -399,12 +476,12 @@ form.login button:hover {
   display: block;
   font-weight: 600;
   font-size: 0.9rem;
-  color: #555;
+  color: #3f4b57;
   margin-bottom: 6px;
 }
 
 /* ==========================================================================
-   9. BUTTONS
+9. BUTTONS
    ========================================================================== */
 .btn-primary-custom,
 .btn-danger-custom {
@@ -413,13 +490,13 @@ form.login button:hover {
   display: block;
   margin: 12px auto 0 auto;
   border: none;
-  border-radius: 6px;
-  padding: 8px 20px;
+  border-radius: var(--radius-sm);
+  padding: 9px 20px;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   text-align: center;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  transition: opacity 0.2s ease, background-color 0.2s ease, transform 0.1s ease;
 }
 
 .btn-primary-custom:active,
@@ -428,17 +505,17 @@ form.login button:hover {
 }
 
 .btn-primary-custom {
-  background: var(--primary-color);
-  color: #fff;
+  background: var(--ink-gradient);
+  color: #ffffff;
 }
 
 .btn-primary-custom:hover {
-  background: var(--primary-hover);
+  opacity: 0.94;
 }
 
 .btn-danger-custom {
   background: var(--danger-color);
-  color: #fff;
+  color: #ffffff;
 }
 
 .btn-danger-custom:hover {
@@ -451,32 +528,32 @@ form.login button:hover {
   justify-content: center;
   gap: 8px;
   background-color: var(--card-bg);
-  color: #555;
+  color: var(--primary-color);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-lg);
   padding: 8px 18px;
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 2px 6px rgba(27, 50, 82, 0.06);
   transition: all 0.2s ease;
   margin-top: 10px;
 }
 
 .btn-back:hover {
-  background-color: var(--primary-color);
-  color: #fff;
-  border-color: var(--primary-color);
-  box-shadow: 0 2px 6px rgba(245, 186, 19, 0.4);
+  background: var(--ink-gradient);
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 4px 12px rgba(27, 50, 82, 0.24);
 }
 
 /* ==========================================================================
-   10. FOOTER
+10. FOOTER
    ========================================================================== */
 footer {
   text-align: center;
   width: 100%;
-  padding: 16px 0;
+  padding: 18px 0;
   margin-top: auto;
 }
 
@@ -486,41 +563,45 @@ footer p {
 }
 
 /* ==========================================================================
-   11. Errors & Success Messages
+11. Errors & Success Messages
    ========================================================================== */
 .field-error {
-  color: red;
+  color: var(--danger-color);
   font-size: 12px;
   display: block;
   margin-bottom: 5px;
 }
+
 .root-error {
-  color: red;
-  font-size: 0.8rem;
+  color: var(--danger-color);
+  font-size: 0.85rem;
   margin-bottom: 15px;
 }
+
 .root-success {
-  color: green;
+  color: #15803d;
   font-size: 14px;
   margin-bottom: 15px;
 }
-.warning-icon{
-  color: #e74c3c;
+
+.warning-icon {
+  color: var(--danger-color);
 }
-.warning-text{
+
+.warning-text {
   margin-bottom: 12px;
-  color: #666;
+  color: var(--text-muted);
 }
 
 /* ==========================================================================
-   12. MEDIA QUERIES
+12. MEDIA QUERIES
    ========================================================================== */
 @media (max-width: 600px) {
   header {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
-    padding: 10px 16px;
+    padding: 12px 16px;
   }
 
   header h1 {
@@ -530,12 +611,12 @@ footer p {
   .header-user-nav {
     width: 100%;
     justify-content: space-between;
-    border-top: 1px solid rgba(255, 255, 255, 0.25);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
     padding-top: 8px;
   }
 
   .header-user-email {
-    max-width: 140px;
+    max-width: 160px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -547,7 +628,7 @@ footer p {
 
   .entries-container,
   .entries-grid {
-    column-width: 100%;
+    gap: 36px;
   }
 
   form.create-entry {
