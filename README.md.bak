@@ -1,14 +1,14 @@
-# 📝 Notes App
+# 📝 Diary AI App
 
-A full-stack web application for managing personal notes with secure user authentication, built using **Node.js**, **Express.js**, **React**, **Vite**, and **PostgreSQL**.
+A full-stack web application for personal diary with AI features, with secure user authentication, built using **Node.js**, **Express.js**, **React**, **Vite**, and **PostgreSQL**.
 
 ---
 
 ## 🚀 Features
 
 - 🔒 **Secure Authentication:** User registration and login powered by JSON Web Tokens (JWT) stored in secure cookies.
-- 📌 **Full CRUD Operations:** Create, view, update, and delete notes in real time.
-- 🛡️ **Protected Routes:** Restrict access to notes and user settings exclusively to authenticated users.
+- 📌 **Full CRUD Operations:** Create, view, update, and delete entries in real time.
+- 🛡️ **Protected Routes:** Restrict access to diary entries and user settings exclusively to authenticated users.
 - 🎨 **Responsive UI:** Clean and intuitive user interface built with React and custom CSS.
 
 ---
@@ -36,14 +36,14 @@ A full-stack web application for managing personal notes with secure user authen
 ## 📁 Project Structure
 
 ```text
-notes-app/
+diary-app/
 ├── shared/                 # Zod schemas for data validation
 ├── client/                 # Frontend React application (Vite)
 │   ├── public/             # Static assets
 │   └── src/
 │       ├── components/     # Reusable UI components
 │       ├── context/        # React Context (UserContext)
-│       ├── pages/          # Application views (Login, Register, Notes, Settings)
+│       ├── pages/          # Application views (Login, Register, Entries, Settings)
 │       ├── App.jsx         # Main application component & routes
 │       └── main.jsx        # React entry point
 │
@@ -72,8 +72,8 @@ Ensure you have the following installed on your machine before running the appli
 
 ### 1. Clone the Repository
 ```bash
-git clone https://github.com/chriszych/Notes_project.git
-cd notes-app
+git clone https://github.com/chriszych/diary-ai.git
+cd diary-app
 ```
 
 ### 2. Backend Setup (Server)
@@ -90,7 +90,7 @@ npm install
 Create a `.env` file in the `server/` root directory with your database and JWT configurations:
 ```env
 PORT=3000
-DATABASE_URL=postgres://postgres_user:postgres_password@localhost:5432/notesdb
+DATABASE_URL=postgres://postgres_user:postgres_password@localhost:5432/diary_ai
 JWT_SECRET=your_super_secret_jwt_key
 ```
 
@@ -126,11 +126,11 @@ Open your browser and navigate to: `http://localhost:5173`
 - `PUT /api/user/email` – Update user's email
 - `DELETE /api/user` – Delete user's account
 
-### Notes (`/api/notes`)
-- `GET /api/notes` – Fetch all notes belonging to the authenticated user
-- `POST /api/notes` – Create a new note
-- `PUT /api/notes/:id` – Update an existing note
-- `DELETE /api/notes/:id` – Delete a note
+### Diary Eentries (`/api/entries`)
+- `GET /api/entries` – Fetch all diary entries belonging to the authenticated user
+- `POST /api/entries` – Create a new entry
+- `PUT /api/entries/:id` – Update an existing entry
+- `DELETE /api/entries/:id` – Delete an entry
 
 ---
 
@@ -150,11 +150,11 @@ The application uses PostgreSQL as its primary relational database. The schema i
 ### Database Schema Structure
 
 - **`users`**: Stores user authentication credentials (`email`, hashed `password`).
-- **`notes`**: Stores individual notes linked to a specific user (`id_user` -> `users.id` with `ON DELETE CASCADE`).
+- **`entries`**: Stores individual enties linked to a specific user (`id_user` -> `users.id` with `ON DELETE CASCADE`).
 
 ```mermaid
 erDiagram
-    USERS ||--o{ NOTES : "has"
+    USERS ||--o{ ENTRIES : "has"
 
     USERS {
         int id PK
@@ -164,7 +164,7 @@ erDiagram
         timestamp updated_at
     }
 
-    NOTES {
+    ENTRIES {
         int id PK
         int id_user FK
         string title
