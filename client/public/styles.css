@@ -313,6 +313,13 @@ form.create-entry button:hover {
   display: block;
 }
 
+.entry-date {
+  font-weight: 100;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
 .edit-title-input,
 .edit-content-textarea {
   width: 100%;

@@ -55,8 +55,10 @@ function Entries() {
               title={entryItem.title}
               id={entryItem.id}
               content={entryItem.content || entryItem.text}
-              createdAt={new Date(entryItem.createdAt).toLocaleString("pl-PL")}
-              updatedAt={new Date(entryItem.updatedAt).toLocaleString("pl-PL")}
+              // createdAt={new Date(entryItem.createdAt).toLocaleString("pl-PL")}
+              // updatedAt={new Date(entryItem.updatedAt).toLocaleString("pl-PL")}
+              createdAt={entryItem.createdAt}
+              updatedAt={entryItem.updatedAt}
             />
           ))
         )}

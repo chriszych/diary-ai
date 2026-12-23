@@ -43,7 +43,7 @@ function Entry(props) {
 
       if (!response.data.success) {
         throw new Error(
-          response.data.message || "Error during deleting entry from server"
+          response.data.message || "Error during deleting entry from server",
         );
       }
       return entryId;
@@ -59,23 +59,27 @@ function Entry(props) {
 
   const { mutate: onUpdate, isPending: isUpdating } = useMutation({
     mutationFn: async ({ entryId, updatedEntry }) => {
-      const response = await axios.put(`/api/entries/${entryId}`, updatedEntry, {
-        withCredentials: true,
-      });
+      const response = await axios.put(
+        `/api/entries/${entryId}`,
+        updatedEntry,
+        {
+          withCredentials: true,
+        },
+      );
 
       if (!response.data.success) {
         throw new Error(
-          response.data.message || "Error during updating entry on server"
+          response.data.message || "Error during updating entry on server",
         );
       }
 
       return response.data.data;
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({
+      (queryClient.invalidateQueries({
         queryKey: ["entries", user?.id],
       }),
-        setIsEdited(false);
+        setIsEdited(false));
     },
     onError: (error) => {
       const responseData = error.response?.data;
@@ -146,9 +150,7 @@ function Entry(props) {
               {...register("title")}
             />
             {errors.title && (
-              <span className="field-error">
-                {errors.title.message}
-              </span>
+              <span className="field-error">{errors.title.message}</span>
             )}
             <textarea
               onInput={(e) => {
@@ -160,22 +162,31 @@ function Entry(props) {
               {...register("content")}
             />
             {errors.content && (
-              <span className="field-error">
-                {errors.content.message}
-              </span>
+              <span className="field-error">{errors.content.message}</span>
             )}
           </>
         ) : (
           <>
-            <h1>{props.createdAt}: {props.title}</h1>
+          
+            <span className="entry-date"> Added:{" "}
+              {new Intl.DateTimeFormat("en-EN", {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+              }).format(new Date(props.createdAt))}
+              </span>
+              <h1>
+              {props.title}
+            </h1>
             <p>{props.content}</p>
           </>
         )}
 
         {errors.root && (
-          <div className="root-error">
-            {errors.root?.message}
-          </div>
+          <div className="root-error">{errors.root?.message}</div>
         )}
 
         <div className="entry-actions">
@@ -207,8 +218,20 @@ function Entry(props) {
           )}
         </div>
 
-        <div className="dates">
-          <span>Updated at: {props.updatedAt}</span>
+        <div className="dates, entry-date">
+          {/* <span>Updated at: {props.updatedAt}</span> */}
+          <span>
+            Updated:{" "}
+              {new Intl.DateTimeFormat("en-EN", {
+                weekday: "long",
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+                hour: "2-digit",
+                minute: "2-digit",
+              }).format(new Date(props.createdAt))}
+              </span>
+
           {/* <br />
           <span>Added: {props.createdAt}</span> */}
         </div>
