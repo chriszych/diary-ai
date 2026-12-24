@@ -174,4 +174,4 @@ erDiagram
     }
 ```
 
-If you are using a GUI database manager (such as **pgAdmin**, **DBeaver**, or **TablePlus**), open a new SQL query tab connected to your `notes` database, paste the contents of `server/db/init.sql`, and execute the query.
+If you are using a GUI database manager (such as **pgAdmin**, **DBeaver**, or **TablePlus**), open a new SQL query tab connected to your `diary_ai` database, paste the contents of `server/db/init.sql`, and execute the query.
