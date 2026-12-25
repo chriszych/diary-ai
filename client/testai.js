@@ -7,7 +7,7 @@ if (!apiKey) {
 }
 
 const ai = new GoogleGenAI({ apiKey });
-const prompt = 'write a poem about Christmas';
+const prompt = 'odpowiedz jak couch wpis z pamietnika -> Piątek, 25 grudnia 2026 · godz. 17:00, Nastrój: spokojny, lekko zmęczony · *Pogoda:* chłodno, bez słońca. Dzisiaj w końcu zwolniłem. Pierwsza część dnia zeszła na długim śniadaniu i rozmowach bez patrzenia na zegarek — dawno nie miałem poczucia, że nic nie muszę natychmiast odhaczać. Po południu wyszedłem na krótki spacer, żeby trochę przewietrzyć głowę i rozruszać się po wczorajszym wieczorze. Co warto zapamiętać: Dobra kawa wypita w ciszy rano potrafi ustawić cały dzień lepiej niż jakiekolwiek planowanie. Krótka rozmowa z rodziną przypomniała mi, jak rzadko po prostu pytam „co u ciebie?” bez pośpiechu. Odłożyłem telefon na ponad dwie godziny i okazało się, że absolutnie nic ważnego mi nie umknęło.';
 
 async function generatePoem() {
   try {

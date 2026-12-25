@@ -8,18 +8,18 @@ const ai = new GoogleGenAI({
 async function askGrounded() {
   const response = await ai.models.generateContent({
     model: 'gemini-3.5-flash-lite',
-    contents: 'Jakie są najnowsze informacje o premierach modeli Gemini?',
+    contents: 'Jaka jest prognoza pogoda na dzisiaj dla Tarnobrzega?',
     config: {
-      tools: [{ googleSearch: {} }],
+     // tools: [{ googleSearch: {} }],
     },
   });
 
   console.log(response.text);
 
   // Metadane zapytań i źródeł (jeśli model użył wyszukiwania)
-  const candidate = response.candidates?.[0];
-  console.log('Queries:', candidate?.groundingMetadata?.webSearchQueries);
-  console.log('Chunks:', candidate?.groundingMetadata?.groundingChunks);
+ // const candidate = response.candidates?.[0];
+ // console.log('Queries:', candidate?.groundingMetadata?.webSearchQueries);
+ // console.log('Chunks:', candidate?.groundingMetadata?.groundingChunks);
 }
 
 askGrounded().catch(console.error);
