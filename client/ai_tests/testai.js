@@ -1,4 +1,3 @@
-//import 'dotenv/config';
 import { GoogleGenAI } from '@google/genai';
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,7 +8,7 @@ dotenv.config({ path: path.resolve(__dirname, "../.env") });
 
 const apiKey = process.env.GEMINI_API_KEY ?? process.env.API_KEY;
 if (!apiKey) {
-  throw new Error('Brak zmiennej środowiskowej GEMINI_API_KEY (lub API_KEY) w pliku .env');
+  throw new Error('No GEMINI_API_KEY (or API_KEY) const in .env file');
 }
 
 const ai = new GoogleGenAI({ apiKey });
@@ -23,7 +22,7 @@ async function generatePoem() {
     });
     console.log(response.text);
   } catch (error) {
-    console.error('Błąd podczas generowania wiersza:', error);
+    console.error('Error while generating the reponse:', error);
   }
 }
 

@@ -1,5 +1,4 @@
-//import 'dotenv/config';
-import { GoogleGenAI } from '@google/genai';
+import { GoogleGenAI } from "@google/genai";
 import readline from "node:readline/promises";
 
 import path from "node:path";
@@ -11,20 +10,23 @@ dotenv.config({ path: path.resolve(__dirname, "../.env") });
 
 const apiKey = process.env.GEMINI_API_KEY ?? process.env.API_KEY;
 if (!apiKey) {
-  throw new Error('Brak zmiennej środowiskowej GEMINI_API_KEY (lub API_KEY) w pliku .env');
+  throw new Error(
+    "No GEMINI_API_KEY (or API_KEY) in .env file"
+  );
 }
 
 export const ai = new GoogleGenAI({ apiKey: apiKey });
 export const MODEL = "gemini-3.5-flash-lite";
-//gemini-3.5-flash-lite'
-
 
 const chat = ai.chats.create({
   model: MODEL,
-  history: [], // start fresh, or load an earlier conversation
+  history: [],
 });
 
-const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout,
+});
 
 while (true) {
   const message = await rl.question("You: ");
