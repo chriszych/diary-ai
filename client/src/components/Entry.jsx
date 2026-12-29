@@ -43,7 +43,7 @@ function Entry(props) {
 
       if (!response.data.success) {
         throw new Error(
-          response.data.message || "Error during deleting entry from server",
+          response.data.message || "Error during deleting entry from server"
         );
       }
       return entryId;
@@ -64,22 +64,22 @@ function Entry(props) {
         updatedEntry,
         {
           withCredentials: true,
-        },
+        }
       );
 
       if (!response.data.success) {
         throw new Error(
-          response.data.message || "Error during updating entry on server",
+          response.data.message || "Error during updating entry on server"
         );
       }
 
       return response.data.data;
     },
     onSuccess: () => {
-      (queryClient.invalidateQueries({
+      queryClient.invalidateQueries({
         queryKey: ["entries", user?.id],
       }),
-        setIsEdited(false));
+        setIsEdited(false);
     },
     onError: (error) => {
       const responseData = error.response?.data;
@@ -167,8 +167,9 @@ function Entry(props) {
           </>
         ) : (
           <>
-          
-            <span className="entry-date"> Added:{" "}
+            <span className="entry-date">
+              {" "}
+              Added:{" "}
               {new Intl.DateTimeFormat("en-EN", {
                 weekday: "long",
                 day: "numeric",
@@ -177,10 +178,8 @@ function Entry(props) {
                 hour: "2-digit",
                 minute: "2-digit",
               }).format(new Date(props.createdAt))}
-              </span>
-              <h1>
-              {props.title}
-            </h1>
+            </span>
+            <h1>{props.title}</h1>
             <p>{props.content}</p>
           </>
         )}
@@ -219,21 +218,17 @@ function Entry(props) {
         </div>
 
         <div className="dates, entry-date">
-          {/* <span>Updated at: {props.updatedAt}</span> */}
           <span>
             Updated:{" "}
-              {new Intl.DateTimeFormat("en-EN", {
-                weekday: "long",
-                day: "numeric",
-                month: "long",
-                year: "numeric",
-                hour: "2-digit",
-                minute: "2-digit",
-              }).format(new Date(props.createdAt))}
-              </span>
-
-          {/* <br />
-          <span>Added: {props.createdAt}</span> */}
+            {new Intl.DateTimeFormat("en-EN", {
+              weekday: "long",
+              day: "numeric",
+              month: "long",
+              year: "numeric",
+              hour: "2-digit",
+              minute: "2-digit",
+            }).format(new Date(props.updatedAt))}
+          </span>
         </div>
       </div>
     </form>
