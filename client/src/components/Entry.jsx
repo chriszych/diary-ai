@@ -7,6 +7,8 @@ import EditIcon from "@mui/icons-material/Edit";
 import SaveIcon from "@mui/icons-material/Save";
 import CancelIcon from "@mui/icons-material/Cancel";
 import CircularProgress from "@mui/material/CircularProgress";
+//import ReviewsIcon from '@mui/icons-material/Reviews';
+import ChatIcon from '@mui/icons-material/Chat';
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { entrySchema } from "../../../shared/index.js";
@@ -207,6 +209,10 @@ function Entry(props) {
             </>
           ) : (
             <>
+            <button >
+            {/* onClick={handleEditClick} type="button" title="Edit" */}
+                <ChatIcon />
+              </button>
               <button onClick={handleEditClick} type="button" title="Edit">
                 <EditIcon />
               </button>
