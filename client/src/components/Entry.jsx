@@ -8,7 +8,7 @@ import SaveIcon from "@mui/icons-material/Save";
 import CancelIcon from "@mui/icons-material/Cancel";
 import CircularProgress from "@mui/material/CircularProgress";
 //import ReviewsIcon from '@mui/icons-material/Reviews';
-import ChatIcon from '@mui/icons-material/Chat';
+import ChatIcon from "@mui/icons-material/Chat";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { entrySchema } from "../../../shared/index.js";
@@ -183,6 +183,23 @@ function Entry(props) {
             </span>
             <h1>{props.title}</h1>
             <p>{props.content}</p>
+            <div className="ChatBotContainer">
+              <div className="ChatBotHeader">
+              <h2>AI Couch for your daily entries</h2>
+                </div>
+              <div className="ChatBotBody">
+                <p className="ChatMessage">
+                  - Hello I am you AI couch, I can help you with your problems. Please tell me what is bothering you.
+                </p>
+                <p className="UserMessage">
+                  - Hello AI couch, lest start with my last diary entry.
+                </p>
+              </div>
+              <div className="ChatBotFooter">
+                <input type="text" />
+                <button>Send</button>
+              </div>
+            </div>
           </>
         )}
 
@@ -209,8 +226,8 @@ function Entry(props) {
             </>
           ) : (
             <>
-            <button >
-            {/* onClick={handleEditClick} type="button" title="Edit" */}
+              <button>
+                {/* onClick={handleEditClick} type="button" title="Edit" */}
                 <ChatIcon />
               </button>
               <button onClick={handleEditClick} type="button" title="Edit">
