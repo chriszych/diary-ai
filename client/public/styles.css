@@ -679,6 +679,7 @@ footer p {
 
 .ChatBotHeader {
   background: var(--ink-gradient);
+  /* background: rgb(96, 103, 176); */
   color: #ffffff;
   padding: 14px 24px;
   box-shadow: 0 4px 18px rgba(113, 126, 146, 0.16);
@@ -746,6 +747,7 @@ display: flex;
   background: #ffffff;
   border-radius: var(--radius-lg);
   padding: 4px 6px 4px 14px;
+ 
   gap: 8px;
 }
 
@@ -756,7 +758,7 @@ display: flex;
   height: 2.5em;
   width: 90%;
   border-radius: var(--radius-lg);
-  /* margin-right: 10px; */
+   outline: none;
 }
 
 .ChatBotFooter button {
