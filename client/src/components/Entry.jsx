@@ -8,6 +8,9 @@ import SaveIcon from "@mui/icons-material/Save";
 import CancelIcon from "@mui/icons-material/Cancel";
 import CircularProgress from "@mui/material/CircularProgress";
 //import ReviewsIcon from '@mui/icons-material/Reviews';
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import ExpandLessIcon from "@mui/icons-material/ExpandLess";
+
 import ChatIcon from "@mui/icons-material/Chat";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -185,19 +188,25 @@ function Entry(props) {
             <p>{props.content}</p>
             <div className="ChatBotContainer">
               <div className="ChatBotHeader">
-              <h2>AI Couch for your daily entries</h2>
-                </div>
+                <h2>AI Couch for your daily entries</h2>
+                <button>
+                  <ExpandMoreIcon />
+                </button>
+              </div>
               <div className="ChatBotBody">
                 <p className="ChatMessage">
-                  - Hello I am you AI couch, I can help you with your problems. Please tell me what is bothering you.
+                  - Hello I am you AI couch, I can help you with your problems.
+                  Please tell me what is bothering you.
                 </p>
                 <p className="UserMessage">
                   - Hello AI couch, lest start with my last diary entry.
                 </p>
               </div>
               <div className="ChatBotFooter">
-                <input type="text" />
-                <button>Send</button>
+                <input type="text" placeholder="Say something ..." required />
+                <button>
+                  <ExpandLessIcon />
+                </button>
               </div>
             </div>
           </>
