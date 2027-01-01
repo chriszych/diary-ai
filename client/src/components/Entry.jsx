@@ -10,10 +10,11 @@ import CircularProgress from "@mui/material/CircularProgress";
 //import ReviewsIcon from '@mui/icons-material/Reviews';
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import ExpandLessIcon from "@mui/icons-material/ExpandLess";
-import SmartToyIcon from '@mui/icons-material/SmartToy';
-import PersonIcon from '@mui/icons-material/Person';
-import PsychologyIcon from '@mui/icons-material/Psychology';
-import AssistantIcon from '@mui/icons-material/Assistant';
+import SmartToyIcon from "@mui/icons-material/SmartToy";
+import PersonIcon from "@mui/icons-material/Person";
+import PsychologyIcon from "@mui/icons-material/Psychology";
+import AssistantIcon from "@mui/icons-material/Assistant";
+import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
 
 import ChatIcon from "@mui/icons-material/Chat";
 import { useForm } from "react-hook-form";
@@ -192,9 +193,9 @@ function Entry(props) {
             <p>{props.content}</p>
             <div className="ChatBotContainer">
               <div className="ChatBotHeader">
-              <SmartToyIcon fontSize="large"/>
-              {/* <PsychologyIcon fontSize="large"/> */}
-               {/* <AssistantIcon fontSize="large"/> */}
+                <SmartToyIcon fontSize="large" />
+                {/* <PsychologyIcon fontSize="large"/> */}
+                {/* <AssistantIcon fontSize="large"/> */}
                 <h2>AI Couch for your daily entries</h2>
                 <button>
                   <ExpandMoreIcon />
@@ -202,23 +203,33 @@ function Entry(props) {
               </div>
               <div className="ChatBotBody">
                 <p className="ChatMessage">
-                <SmartToyIcon fontSize="medium"/>
-                {/* <PsychologyIcon fontSize="medium"/> */}
-                {/* <AssistantIcon fontSize="medium"/> */}
-                  Hello I am your AI couch, I can help you with your problems. Please tell me what is bothering you. I can help with all your issues.
+                  <SmartToyIcon fontSize="medium" />
+                  {/* <PsychologyIcon fontSize="medium"/> */}
+                  {/* <AssistantIcon fontSize="medium"/> */}
+                  Hello I am your AI couch, I can help you with your problems.
+                  Please tell me what is bothering you. I can help with all your
+                  issues.
                 </p>
                 <div className="UserBody">
-                <p className="UserMessage">
-                <PersonIcon fontSize="medium"/>
-                  Hello AI couch, let's start with my latest diary entry. Can you analyze it and show me the most important problems?
-                </p>
-              </div>
+                  <p className="UserMessage">
+                    <PersonIcon fontSize="medium" />
+                    Hello AI couch, let's start with my latest diary entry. Can
+                    you analyze it and show me the most important problems?
+                  </p>
+                </div>
               </div>
               <div className="ChatBotFooter">
-                <input type="text" placeholder="Say something ..." required />
-                <button>
-                  <ExpandLessIcon />
-                </button>
+                <div className="ChatBotFooterInput">
+                  <input
+                    className="MessageInput"
+                    type="text"
+                    placeholder="Say something ..."
+                    required
+                  />
+                  <button>
+                    <ArrowUpwardIcon />
+                  </button>
+                </div>
               </div>
             </div>
           </>
