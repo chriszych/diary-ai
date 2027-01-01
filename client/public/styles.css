@@ -662,3 +662,60 @@ footer p {
     margin: 20px auto 16px auto;
   }
 }
+/* ==========================================================================
+13. AI Couch  
+   ========================================================================== */
+.ChatBotContainer {
+  width: 100%;
+  max-width: 900px;
+  margin: 32px auto 48px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: rgb(220, 225, 240)
+}
+
+.ChatBotHeader {
+  background: var(--ink-gradient);
+  color: #ffffff;
+  padding: 14px 24px;
+  box-shadow: 0 4px 18px rgba(113, 126, 146, 0.16);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+}
+
+.ChatBotHeader h2 {
+  margin: 0;
+  margin-right: auto;
+  padding-left: 10px;
+}
+
+.ChatBotBody {
+  background: var(--card-bg);
+  overflow-y: auto;
+}
+
+.ChatBotBody .ChatMessage {
+  background-color: var(--surface-subtle);
+  max-width: 80%;
+}
+
+.UserBody {
+  display: flex;
+  justify-content: flex-end;
+  overflow-y: auto;
+}
+.UserBody .UserMessage {
+  background-color: var(--amber-soft);
+  align-self: flex-start;
+  max-width: 80%;
+}
+.ChatBotBody .ChatMessage svg,
+.UserBody .UserMessage svg {
+  vertical-align: middle;
+  margin-right: 5px;
+}
+
+
